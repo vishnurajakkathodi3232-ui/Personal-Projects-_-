@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center text-warning">Confirm Your Payment</h2>
+
+    <div class="card shadow p-4 mt-3">
+        <h5 class="text-center">Total Amount: ₹{{ booking.total_price|default:"0.00" }}</h5>  <!-- Defaulting to 0.00 -->
+
+        <form method="POST" action="{% url 'booking_payment' booking.id %}">
+            {% csrf_token %}
+        
+            <div class="form-group mt-3">
+                <label for="payment_method">Select Payment Method:</label>
+                <select class="form-control" id="payment_method" name="payment_method" required>
+                    <option value="" disabled selected>-- Choose Payment Method --</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Net Banking">Net Banking</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                </select>
+            </div>
+        
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-warning" name="pay_now">💳 Pay Now</button>
+            </div>
+        </form>
+        
+    </div>
+</div>
+{% endblock %}

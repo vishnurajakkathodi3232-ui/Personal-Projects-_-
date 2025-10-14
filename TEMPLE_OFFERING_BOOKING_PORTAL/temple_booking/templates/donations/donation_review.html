@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Review Your Donation{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center text-warning">Review Your Donation</h2>
+
+    <div class="card shadow p-4 mt-3">
+        <table class="table">
+            <tbody>
+                <tr>
+                    <th>Name:</th>
+                    <td>{{ donation.name }}</td>
+                </tr>
+                <tr>
+                    <th>Address:</th>
+                    <td>{{ donation.address|default:"N/A" }}</td>
+                </tr>
+                <tr>
+                    <th>Mobile:</th>
+                    <td>{{ donation.mobile }}</td>
+                </tr>
+                <tr>
+                    <th>Email:</th>
+                    <td>{{ donation.email }}</td>
+                </tr>
+                <tr>
+                    <th>Donation Type:</th>
+                    <td>{{ donation.donation_type }}</td>
+                </tr>
+                <tr>
+                    <th>Amount (₹):</th>
+                    <td><strong>₹{{ donation.amount }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <form method="POST" action="{% url 'donations:donation_payment' %}">
+            {% csrf_token %}
+            <input type="hidden" name="donation_id" value="{{ donation.id }}">
+            <button type="submit" class="btn btn-warning w-100">💳 Proceed to Payment</button>
+        </form>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{% url 'donations:donations_home' %}" class="btn btn-secondary">⬅ Edit Details</a>
+    </div>
+</div>
+{% endblock %}

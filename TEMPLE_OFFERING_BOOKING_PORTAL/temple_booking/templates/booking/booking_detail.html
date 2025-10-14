@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center text-primary">📜 Booking Details</h2>
+        <hr>
+
+        {% if booking %}
+        <!-- Booking Information -->
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>📌 Booking ID:</strong> {{ booking.booking_id }}</p>
+                <p><strong>🙏 Devotee Name:</strong> {{ booking.name }}</p>
+                <p><strong>🌟 Birthstar:</strong> {{ booking.birthstar }}</p>
+                <p><strong>📞 Mobile Number:</strong> {{ booking.mobile }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>🛕 Offering(s):</strong> 
+                    {% if booking.offerings.exists %}
+                        {% for offer in booking.offerings.all %}
+                            {{ offer.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span class="text-muted">N/A</span>
+                    {% endif %}
+                </p>
+                <p><strong>📅 Offering Date:</strong> {{ booking.date }}</p>
+                <p><strong>🏡 Address:</strong> {{ booking.address|default:"N/A" }}</p>
+                <p><strong>💳 Payment Status:</strong> 
+                    {% if booking.payment_status %}
+                        <span class="text-success">✅ Paid</span>
+                    {% else %}
+                        <span class="text-danger">❌ Pending</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button onclick="window.print()" class="btn btn-success px-4">🖨 Print</button>
+            <a href="{% if user.is_authenticated %}{% url 'booking:booking_history' %}{% else %}{% url 'booking:guest_booking_lookup' %}{% endif %}" class="btn btn-secondary px-4">⬅ Back</a>
+        </div>
+
+        {% else %}
+        <div class="text-center">
+            {% if request.GET.error %}
+                <p class="text-danger">❌ No booking found! Please check your Booking ID and try again.</p>
+            {% else %}
+                <p>🔍 Enter your Booking ID to find your booking:</p>
+            {% endif %}
+            <form method="POST" action="{% url 'booking:guest_booking_lookup' %}">
+                {% csrf_token %}
+                <div class="input-group mt-3">
+                    <input type="text" name="booking_id" class="form-control" placeholder="Enter Booking ID" required>
+                    <button type="submit" class="btn btn-primary">🔍 Find Booking</button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

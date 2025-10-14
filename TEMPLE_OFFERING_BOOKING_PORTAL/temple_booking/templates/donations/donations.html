@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center text-primary">🙏 Make a Donation</h2>
+    <p class="text-center">Your contribution helps support temple activities and charity initiatives.</p>
+    <hr>
+    
+    <form method="POST" action="{% url 'donations:donation_review' %}">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label for="name" class="form-label">Full Name:</label>
+            <input type="text" id="name" name="name" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="address" class="form-label">Address (Optional):</label>
+            <textarea id="address" name="address" class="form-control"></textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label for="mobile" class="form-label">Mobile Number:</label>
+            <input type="tel" id="mobile" name="mobile" class="form-control" pattern="\d{10}" maxlength="10" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" id="email" name="email" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Select Donation Type:</label>
+            <select id="donation_type" name="donation_type" class="form-control" required>
+                <option value="Annadhanam">Annadhanam</option>
+                <option value="General Donation">General Donation</option>
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label for="amount" class="form-label">Donation Amount (₹):</label>
+            <input type="number" id="amount" name="amount" class="form-control" min="1" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-100">🙏 Proceed to Review</button>
+    </form>
+</div>
+{% endblock %}

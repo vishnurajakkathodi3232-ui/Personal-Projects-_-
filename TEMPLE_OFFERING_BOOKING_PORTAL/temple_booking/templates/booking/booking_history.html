@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking History - Temple Booking{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to bottom, #8B5A2B, #D2B48C);
+        color: white;
+    }
+    .container {
+        background: rgba(255, 223, 186, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+        color: #5A3825;
+    }
+    .table {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    th {
+        background: #C19A6B;
+        color: white;
+    }
+    td {
+        color: #5A3825;
+    }
+    .view-btn {
+        background-color: #A67B5B;
+        color: white;
+        font-weight: bold;
+        padding: 5px 10px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+    .view-btn:hover {
+        background-color: #8B5A2B;
+    }
+    .search-box {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-center">Your Booking History</h2>
+
+    {% if user.is_authenticated %}
+        {% if bookings %}
+            <table class="table table-striped text-center">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Offerings</th>
+                        <th>Date</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.booking_id }}</td>
+                        <td>
+                            {% for offering in booking.offerings.all %}
+                                {{ offering.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>{{ booking.date }}</td>
+                        <td>₹{{ booking.total_price }}</td>
+                        <td>
+                            {% if booking.payment_status %}
+                                <span style="color: green; font-weight: bold;">Paid</span>
+                            {% else %}
+                                <span style="color: red; font-weight: bold;">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'booking:booking_detail' booking.booking_id %}" class="view-btn">View Details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-center"><strong>No bookings found.</strong></p>
+        {% endif %}
+    {% else %}
+        <p class="text-center">
+            <strong>Please <a href="{% url 'login' %}">login</a> to view your booking history.</strong>
+        </p>
+
+        <!-- 🔍 Guest Booking Lookup -->
+        <div class="search-box">
+            <h4>Find Your Booking</h4>
+            <form method="post" action="{% url 'guest_booking_lookup' %}">
+                {% csrf_token %}
+                <input type="text" name="booking_id" placeholder="Enter Booking ID" required>
+                <button type="submit" class="view-btn">Search</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

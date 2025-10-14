@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Offering - Temple Booking{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to bottom, #8B5A2B, #D2B48C); 
+        color: white;
+    }
+    .container {
+        background: rgba(255, 223, 186, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+        color: #5A3825;
+    }
+    label {
+        font-weight: bold;
+        color: #5A3825;
+    }
+    .golden-btn {
+        background-color: #C19A6B;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        width: 100%;
+        box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    .golden-btn:hover {
+        background-color: #A67B5B;
+        color: white;
+    }
+    .offering-checkbox {
+        margin-right: 8px;
+    }
+    .alert-success {
+        background-color: #D4EDDA;
+        color: #155724;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .category-btn {
+        margin: 5px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        background-color: #C19A6B;
+        color: white;
+    }
+    .category-btn:hover {
+        background-color: #A67B5B;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-center">Book Your Offering</h2>
+
+    {% if booking_id %}
+        <div class="alert alert-success">
+            ✅ Your Booking is Confirmed! Your Booking ID is: <strong>{{ booking_id }}</strong>
+        </div>
+    {% endif %}
+
+    {% if offering_id is not None %}
+
+        <form action="{% url 'booking:make_booking' offering_id=offering_id %}" method="POST" onsubmit="updateTotal();" novalidate>
+            {% csrf_token %}
+
+            <input type="hidden" name="offering_id" value="{{ offering_id }}">
+
+            <div class="mb-3">
+                <label for="customer_name" class="form-label">Your Name:</label>
+                <input type="text" id="customer_name" name="customer_name" class="form-control" required value="{{ request.POST.customer_name|default:'' }}">
+            </div>
+
+            <div class="mb-3">
+                <label for="birthstar" class="form-label">Birthstar:</label>
+                <select id="birthstar" name="birthstar" class="form-control" required>
+                    <option value="">-- Select Birthstar --</option>
+                    {% for code, name in birthstars %}
+                        <option value="{{ code }}" {% if request.POST.birthstar == code %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="mobile" class="form-label">Mobile Number:</label>
+                <input type="tel" id="mobile" name="mobile" class="form-control" pattern="\d{10}" maxlength="10" required value="{{ request.POST.mobile|default:'' }}">
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email (for confirmation):</label>
+                <input type="email" id="email" name="email" class="form-control" required value="{{ request.POST.email|default:'' }}">
+
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">Date:</label>
+                <input type="date" id="date" name="date" class="form-control" required value="{{ request.POST.date|default:'' }}">
+            </div>
+
+            <div class="mb-3">
+                <label for="address" class="form-label">Address (Optional):</label>
+                <textarea id="address" name="address" class="form-control">{{ request.POST.address|default:'' }}</textarea>
+            </div>
+
+            <!-- ✅ Category Buttons -->
+            <div class="mb-3 text-center">
+                <button type="button" class="category-btn" onclick="filterOfferings('all')">ALL</button>
+                {% for category in categories %}
+                    <button type="button" class="category-btn" onclick="filterOfferings('{{ category.id }}')">{{ category.name }}</button>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Offerings:</label>
+                <div class="row">
+                    {% if offerings %}
+                        {% for offering in offerings %}
+                            <div class="col-md-4 offering-item" data-category="{{ offering.category.id }}">
+                                <input type="checkbox" id="offering_{{ offering.id }}" name="offerings" value="{{ offering.id }}" class="offering-checkbox"
+                                    data-price="{{ offering.price }}" 
+                                    {% if offering.id in offerings_selected %}checked{% endif %}>
+                                <label for="offering_{{ offering.id }}">{{ offering.name }} - ₹{{ offering.price }}</label>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-danger">No offerings available.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Total Price:</label>
+                <input type="text" id="total_price" class="form-control" readonly value="₹{{ request.POST.total_price|default:'0' }}">
+                <input type="hidden" id="hidden_total_price" name="total_price" value="{{ request.POST.total_price|default:'0' }}">
+            </div>
+
+            <button type="submit" class="golden-btn">Confirm Booking</button>
+        </form>
+    {% else %}
+        <p class="text-danger">Error: Offering ID is missing!</p>
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(updateTotal, 200);
+    });
+
+    function updateTotal() {
+        let checkboxes = document.querySelectorAll('.offering-checkbox');
+        let totalPriceField = document.getElementById('total_price');
+        let hiddenTotalPrice = document.getElementById('hidden_total_price');
+
+        let total = 0;
+        checkboxes.forEach(cb => {
+            if (cb.checked) {
+                total += Number(cb.getAttribute('data-price')) || 0;
+            }
+        });
+        totalPriceField.value = `₹${total.toFixed(2)}`;
+        hiddenTotalPrice.value = total.toFixed(2);
+    }
+
+    document.querySelector("form").addEventListener("submit", function(event) {
+        let emailField = document.getElementById("email");
+        if (!emailField.value.trim()) {
+            alert("Please enter your email address for confirmation.");
+            event.preventDefault();
+        }
+    });
+    
+
+    document.querySelectorAll('.offering-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', updateTotal);
+    });
+
+    function filterOfferings(categoryId) {
+        document.querySelectorAll('.offering-item').forEach(item => {
+            if (categoryId === 'all' || item.dataset.category === categoryId) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+{% endblock %}

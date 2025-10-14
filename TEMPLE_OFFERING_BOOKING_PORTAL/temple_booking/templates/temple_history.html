@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sivankunnu Shivakshethram - Temple History</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f5f1;
+            color: #3a3a3a;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #8b0000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .images-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .images-container img {
+            width: 30%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .images-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .history-text {
+            text-align: justify;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        .sanskrit-quote {
+            font-size: 22px;
+            font-style: italic;
+            color: #8b0000;
+            margin-top: 20px;
+        }
+
+        .location {
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        .location a {
+            color: #d2691e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .location a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sivankunnu Shivakshethram - Temple History</h1>
+
+        <div class="images-container">
+            <img src="{% static 'images/temple img 1.jpg' %}" alt="Temple Image 1">
+            <img src="{% static 'images/temp img 2.jpg' %}" alt="Temple Image 2">
+            <img src="{% static 'images/temp img 3.jpg' %}" alt="Temple Image 3">
+        </div>
+
+        <p class="history-text">
+            The Sivankunnu Shivakshethram is an ancient temple known for its rich history and spiritual significance.
+            Devotees from all over visit this sacred place to seek blessings and participate in the temple's rituals and offerings.
+            The temple architecture showcases traditional Kerala-style craftsmanship, reflecting the cultural heritage of the region.
+        </p>
+
+        <p class="sanskrit-quote">"ഓം... നമഃശിവായ..."</p>
+
+        <div class="location">
+            <p>Temple Location: 
+                <a href="https://www.google.co.in/maps/place/Sivankunnu+Temple/@10.9998954,76.4649772,210m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3ba87f819400d8c7:0xefcfa95e5eb782e!2sNajath+Arts+%26+Science+College!8m2!3d10.9985312!4d76.466929!16s%2Fg%2F11b70f3qgk!3m5!1s0x3ba87f85a9fe1677:0xd01e64e312efe362!8m2!3d11.0003569!4d76.4649805!16s%2Fg%2F1tp8yh0p?entry=ttu&g_ep=EgoyMDI1MDMxMi4wIKXMDSoASAFQAw%3D%3D" 
+                   target="_blank">
+                   View on Map
+                </a>
+            </p>
+            
+
+        </div>
+    </div>
+</body>
+</html>

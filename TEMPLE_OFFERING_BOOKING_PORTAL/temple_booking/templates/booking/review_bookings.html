@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center text-warning">📝 Review Your Bookings</h2>
+
+    {% if bookings %}
+    <table class="table table-bordered mt-3">
+        <thead class="bg-warning text-dark">
+            <tr>
+                <th>Offering</th>
+                <th>Date</th>
+                <th>Birthstar</th>
+                <th>Mobile</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>
+                    {% if booking.offerings.exists %}
+                        {% for offering in booking.offerings.all %}
+                            {{ offering.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span class="text-muted">N/A</span>
+                    {% endif %}
+                </td>
+                <td>{{ booking.date|default:"Not Available" }}</td>
+                <td>{{ booking.birthstar|default:"N/A" }}</td>
+                <td>{{ booking.mobile|default:"Not Provided" }}</td>
+                <td>₹{% if booking.total_price is not None %}{{ booking.total_price }}{% else %}0{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'booking:offerings_list' %}" class="btn btn-outline-dark">➕ Add More Offerings</a>
+        <a href="{% url 'booking:payment' %}" class="btn btn-warning">💰 Proceed to Payment</a>
+    </div>
+
+    {% else %}
+    <p class="text-center text-muted">🚫 No bookings found. Add offerings to proceed.</p>
+    <div class="text-center mt-3">
+        <a href="{% url 'booking:offerings_list' %}" class="btn btn-primary">🔍 Browse Offerings</a>
+        <a href="{% url 'booking:offerings_list' %}" class="btn btn-outline-dark">➕ Add More Offerings</a>
+
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Review Donation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Review Your Donation</h2>
+
+    <div class="card p-4">
+        <p><strong>Name:</strong> {{ donation.name }}</p>
+        <p><strong>Mobile:</strong> {{ donation.mobile }}</p>
+        <p><strong>Email:</strong> {{ donation.email }}</p>
+        <p><strong>Donation Type:</strong> {{ donation.donation_type }}</p>
+        <p><strong>Amount:</strong> ₹{{ donation.amount }}</p>
+    </div>
+
+    <form method="POST" action="{% url 'donation_payment' %}">
+        {% csrf_token %}
+        <input type="hidden" name="donation_id" value="{{ donation.id }}">
+        <button type="submit" class="btn btn-primary w-100 mt-3">Proceed to Payment</button>
+    </form>
+</div>
+{% endblock %}

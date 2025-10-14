@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}  {# Load static files #}
+
+{% block title %}Home - Temple Booking{% endblock %}
+
+{% block content %}
+
+<style>
+    /* 🔶 Golden Brown Theme */
+    body {
+        background: linear-gradient(to bottom, #8B5A2B, #D2B48C); /* Warm gradient */
+        color: white;
+    }
+
+    /* Navbar and Footer */
+    .navbar, .footer {
+        background-color: #704214 !important; /* Deep brown */
+    }
+
+    /* Center Content */
+    .container {
+        background: rgba(255, 223, 186, 0.9); /* Soft golden panel */
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        max-width: 800px;
+        margin: auto;
+    }
+
+    h1, .lead {
+        color: #5A3825; /* Dark brown text */
+    }
+
+    /* 🟡 Golden Brown Buttons */
+    .golden-btn {
+        background-color: #C19A6B; /* Golden brown */
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
+        display: block;
+        text-align: center;
+    }
+
+    /* Hover Effect */
+    .golden-btn:hover {
+        background-color: #A67B5B; /* Slightly darker */
+        color: white;
+    }
+
+    /* Footer */
+    .footer {
+        background-color: #704214;
+        color: white;
+        padding: 15px 0;
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+    }
+    .scrolling-text {
+        background-color:rgb(202, 162, 101);
+        color: #000;
+        padding: 10px;
+        overflow: hidden;
+        white-space: nowrap;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+    .scrolling-text span {
+        display: inline-block;
+        animation: scroll 8s linear infinite;
+    }
+    @keyframes scroll {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+    }
+</style>
+
+<!-- 🔷 Main Content -->
+<div class="container text-center mt-5">
+    <h1 class="mt-3">Welcome to Sivankunnu Shivakshetram</h1>
+    <div class="scrolling-text">
+        <span>......ഓം... നമഃശിവായ......</span>
+    </div>
+
+    <!-- 🟡 Call-to-Action Buttons -->
+    <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'booking:offerings' %}" class="btn golden-btn w-100">Book Offerings</a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'donations:donations_home' %}" class="btn golden-btn w-100">Make a Donation</a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a href="/temple-history/" class="btn golden-btn w-100">Temple History</a>
+        </div>
+        <div class="col-md-6 mb-3">
+            {% if user.is_authenticated %}
+                <a href="{% url 'booking:booking_history' %}" class="btn golden-btn w-100">Booking History</a>
+            {% else %}
+                <a href="{% url 'login' %}?next={% url 'booking:booking_history' %}" class="btn golden-btn w-100">Booking History</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- 🔶 Footer -->
+<div class="footer">
+    <p class="mb-0">© 2025 Sivankunnu Shivakshetram. All Rights Reserved.</p>
+</div>
+{% endblock %}

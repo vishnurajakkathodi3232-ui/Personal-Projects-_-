@@ -1,0 +1,48 @@
+{% extends 'base_generic.html' %}
+
+{% block content %}
+  <div class="container">
+    <h2>Complete Your Donation</h2>
+
+    <form method="post" action="{% url 'donations:process_payment' %}">
+      {% csrf_token %}
+
+      <!-- Donation Details Review -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Donation Details</h5>
+          <p><strong>Donor Name:</strong> {{ donation.donor_name }}</p>
+          <p><strong>Donation Amount:</strong> ₹{{ donation.amount }}</p>
+          <p><strong>Special Message:</strong> {{ donation.message|default:"No message" }}</p>
+        </div>
+      </div>
+
+      <!-- Payment Method Selection -->
+      <div class="form-group">
+        <label for="payment_method">Choose Payment Method:</label>
+        <select class="form-control" id="payment_method" name="payment_method" required>
+          <option value="credit_card">Credit Card</option>
+          <option value="debit_card">Debit Card</option>
+          <option value="net_banking">Net Banking</option>
+          <option value="upi">UPI</option>
+        </select>
+      </div>
+
+      <!-- Payment Information -->
+      <div id="payment_info">
+        <div class="form-group">
+          <label for="payment_details">Enter Payment Details:</label>
+          <input type="text" class="form-control" id="payment_details" name="payment_details" placeholder="Enter card number or UPI ID" required>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-group">
+        <button type="submit" class="btn btn-success">Make Donation</button>
+      </div>
+    </form>
+    
+    <!-- Back to Review -->
+    <a href="{% url 'donations:donation_review' %}" class="btn btn-secondary">Back to Review</a>
+  </div>
+{% endblock %}

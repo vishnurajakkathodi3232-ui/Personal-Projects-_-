@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Donation Successful{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-success"><i class="fas fa-check-circle"></i> Donation Successful! 🎉</h2>
+        <p class="lead">Thank you for your generous donation.</p>
+        
+        <table class="table mt-3">
+            <tbody>
+                <tr>
+                    <th>Name:</th>
+                    <td>{{ donation.name }}</td>
+                </tr>
+                <tr>
+                    <th>Donation Type:</th>
+                    <td>{{ donation.donation_type }}</td>
+                </tr>
+                <tr>
+                    <th>Amount (₹):</th>
+                    <td><strong>₹{{ donation.amount }}</strong></td>
+                </tr>
+                <tr>
+                    <th>Date:</th>
+                    <td>{{ donation.created_at|date:"d M Y, H:i A" }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Print & Download -->
+        <div class="mt-4">
+            <button class="btn btn-outline-secondary" onclick="window.print()">
+                <i class="fas fa-print"></i> Print Receipt
+            </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-4">
+            <a href="{% url 'home' %}" class="btn btn-primary">
+                <i class="fas fa-home"></i> Go to Home
+            </a>
+            <a href="{% url 'donations:donations_home' %}" class="btn btn-success">
+                <i class="fas fa-hand-holding-heart"></i> Make Another Donation
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- FontAwesome for Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}

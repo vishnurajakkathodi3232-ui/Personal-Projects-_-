@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Temple Booking{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+        .cart-link {
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🟢 Navbar (Included) -->
+    {% include 'navbar.html' %}
+
+    <!-- 🟢 Cart Link (Now Only on Booking Pages) -->
+    {% if request.resolver_match.app_name == "booking" %}
+
+    </div>
+    {% endif %}
+
+    <!-- 🟢 Page Content -->
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- 🟢 Footer -->
+    <footer class="footer mt-5">
+        <div class="container-fluid">
+            <p class="mb-0">📍 Sivankunnu Shivakshetram | Contact: +91 XXXXXXXXXX</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function updateCartCount() {
+            $.ajax({
+                url: "{% url 'booking:get_cart_count' %}",
+                method: "GET",
+                success: function(response) {
+                    $("#cart-count").text(response.count);
+                },
+                error: function() {
+                    console.error("Error fetching cart count.");
+                }
+            });
+        }
+        $(document).ready(function() {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

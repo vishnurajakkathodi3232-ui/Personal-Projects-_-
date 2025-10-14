@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Donations - Temple Booking{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Make a Donation</h2>
+    <p class="text-center">Support the temple through Annadhanam or General Donation.</p>
+
+    <!-- Donation Form -->
+    <form id="donationForm" method="POST" action="{% url 'donation_review' %}">
+        {% csrf_token %}
+        
+        <!-- Name -->
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <!-- Address -->
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea name="address" class="form-control" rows="2"></textarea>
+        </div>
+
+        <!-- Mobile -->
+        <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="text" name="mobile" class="form-control" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <!-- Donation Type -->
+        <div class="mb-3">
+            <label class="form-label">Donation Type</label>
+            <select name="donation_type" class="form-control" required>
+                <option value="Annadhanam">Annadhanam</option>
+                <option value="General Donation">General Donation</option>
+            </select>
+        </div>
+
+        <!-- Amount Selection -->
+        <label class="form-label">Select Amount</label>
+        <div class="mb-3">
+            <div class="d-flex flex-wrap">
+                {% for amount in "100,200,500,1000,2000,5000,10000".split(",") %}
+                    <button type="button" class="btn btn-outline-primary m-1 amount-btn" data-amount="{{ amount }}">₹{{ amount }}</button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Custom Amount -->
+        <div class="mb-3">
+            <label class="form-label">Or Enter Custom Amount</label>
+            <input type="number" name="amount" id="customAmount" class="form-control" min="1" required>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-success w-100">Proceed to Review</button>
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.getElementById('customAmount').value = this.dataset.amount;
+        });
+    });
+</script>
+{% endblock %}

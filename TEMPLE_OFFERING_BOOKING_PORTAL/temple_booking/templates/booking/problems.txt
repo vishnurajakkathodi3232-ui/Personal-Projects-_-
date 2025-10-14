@@ -1,0 +1,19 @@
+1."V:\project\temple_booking"  (path of the main folder)
+
+2."V:\project\temple_booking\booking"(booking app location ), in this same location a booking folder, a project folder ,static folder ,temple_booking folder, templates folder, manage.py,db.sqlite3 also there , is it right path
+
+3."V:\project\temple_booking\booking\migrations"(here is the migrations folder), here in this same location there is a _pycache_ folder,init.py,admin.py,apps.py,models.py,test.py,urls.py,views.py is there
+
+4."V:\project\temple_booking\bookings\migrations"(this is another migration folder present in the bookings folder ),in this same location init.py,admin.py,apps.py,models.py,test.py,views.py is there
+
+5."V:\project\temple_booking\project\Scripts"(here the scripts folder located) ,here there is a lib folder,include folder ,gitignore,pyvenv
+
+6.the static folder contains an image only.
+
+7."V:\project\temple_booking\templates\home.html"(here the home.html is present ) in this same location there is a auth folder(inside it login.html, and signup.html), and booking folder(contains history.html and make_booking.html ), donations folder(inside there is  _pycache_ folder, templates folder ,migrations folder,base.html,navbar.html,offerings.html,init.py,admin.py,apps.py,models.py,test.py,urls.py,views.py ,donations.html,donations_review.html  is there), i think this donation folder messed up ("V:\project\temple_booking\templates\donations") and the templates folder inside it is empty("V:\project\temple_booking\templates\donations\templates")
+
+8."V:\project\temple_booking\temple_booking\settings.py"(this is inside temple_booking folder),here a _pycache_ folder ,init.py,asgi.py,wsgi.py,urls.py exist.
+
+now you look this full and give me if any location is to be changed ,give answers according to the number order i gave .
+
+and focus  more on the 7th point,  also keep in  mind you should give answers based on our previous work as you know evrything i have done.
